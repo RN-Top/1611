@@ -86,6 +86,29 @@ def test_two_names():
     assert "ANTHROPIC_API_KEY" in html
 
 
+def test_signs():
+    st = fresh(secrets={"ANTHROPIC_API_KEY": "x"},
+               press={"signs_go"})
+    st.session_state["signs_watch"] = 14
+    import views.signs_page as SP
+    story = {"headline": "Storm at sea",
+             "url": "https://x.org/a",
+             "source": "X", "date": "today",
+             "summary": "A storm.",
+             "key_words": ["storm", "sea",
+                           "David", "zzz"]}
+    two = dict(story, url="https://x.org/b",
+               key_words=["sea", "bread"])
+    SP.find_news = lambda *a, **k: [
+        dict(story), dict(two)]
+    SP.run()
+    html = "".join(st.shown)
+    assert "Numbers of the Day" in html
+    assert "Signs of 14" in html
+    assert "not in the King James" in html
+    assert "in 2 stories" in html
+
+
 def test_other_tabs():
     for mod in ("views.beast_page",
                 "views.codes_page",

@@ -10,12 +10,19 @@ USE = [
      " you like. The app finds the number and"
      " what shares it, then tap Open the Book for"
      " a reading."),
-    ("Any Name", "Name to number, or number to"
-     " words: the quick look-up, no reading."),
+    ("Any Name", "Name to number, number to"
+     " words, or Two Names: two names side by"
+     " side, what they share, what they count"
+     " to together, and a reading of the"
+     " pair."),
     ("666", "Revelation 13:18, the Greek letters"
      " behind it, and what history made of it."),
-    ("Signs", "Today's news, its key words counted"
-     " the King James way. Uses web searches on"
+    ("Signs", "Pick a theme or topic. The app"
+     " counts each story's key words the King"
+     " James way, shows the verse for each word,"
+     " finds the Numbers of the Day, and marks"
+     " stories that reach your number, with a"
+     " reading for each. Uses web searches on"
      " the owner's API key."),
     ("Scripture Codes", "Famous number and letter"
      " patterns, each marked with where the idea"

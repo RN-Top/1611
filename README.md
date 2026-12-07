@@ -126,9 +126,9 @@ something.
 | Tab | What it does | Main file |
 |---|---|---|
 | Your Reading | Name, word or verse → number → reading in the four senses | `views/reading_page.py` |
-| Any Name | Name to number, or number to words and verses | `views/name_page.py` |
+| Any Name | Name to number, number to words and verses, or Two Names side by side with a reading | `views/name_page.py`, `views/pair_page.py` |
 | 666 | Revelation 13:18 and its Greek letters, readings from history, the Bible words of 666, why so many things reach it | `views/beast_page.py` |
-| Signs | Today's news, its key words counted through the King James | `views/signs_page.py` |
+| Signs | Today's news by theme: key words counted through the King James, a verse for each word, Numbers of the Day, and readings for stories that reach your number | `views/signs_page.py`, `views/signs_count.py` |
 | Scripture Codes | Famous number and letter patterns, each marked with where the idea comes from | `views/codes_page.py` |
 | How It Works | Instructions, methods, limits, sources | `views/about_page.py` |
 
