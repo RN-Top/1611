@@ -122,13 +122,13 @@ table.kj td { border-bottom-color: #0E4D22; }
 }
 .rain span {
   position: absolute;
-  top: -480px;
+  top: -620px;
   font-family: "Share Tech Mono", monospace;
-  font-size: 15px;
-  line-height: 17px;
+  font-size: 26px;
+  line-height: 30px;
   color: #33FF66;
-  opacity: 0.55;
-  text-shadow: 0 0 5px #33FF66;
+  opacity: 0.7;
+  text-shadow: 0 0 8px #33FF66;
   writing-mode: vertical-rl;
   text-orientation: upright;
   animation-name: fall;
@@ -141,7 +141,7 @@ table.kj td { border-bottom-color: #0E4D22; }
 }
 @keyframes fall {
   from { transform: translateY(0); }
-  to { transform: translateY(calc(100vh + 520px)); }
+  to { transform: translateY(calc(100vh + 660px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rain span { animation: none; top: 0; }

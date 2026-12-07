@@ -14,7 +14,7 @@ LETTERS = (
 )
 
 
-def rain_html(columns=28, length=26, seed=1611):
+def rain_html(columns=16, length=20, seed=1611):
     """The same pattern on every run, so
     the screen does not jump."""
     rnd = random.Random(seed)
