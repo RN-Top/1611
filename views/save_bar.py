@@ -1,5 +1,6 @@
-"""Save buttons under every reading: a
-picture (PNG) and a text file."""
+"""Save buttons under every reading and
+every tab: a picture (PNG) and a text
+file."""
 
 import streamlit as st
 
@@ -17,11 +18,16 @@ def _png(key, doc, look):
 
 
 def save_bar(r, ev, row, value, key):
-    doc = make_doc(r, ev, row, value)
+    """Under a reading."""
+    save_doc(make_doc(r, ev, row, value),
+             key, "Save Your Reading")
+
+
+def save_doc(doc, key, label="Save This Page"):
+    """Under any section: picture and text."""
     look = "matrix" if st.session_state.get(
         "matrix", True) else "page"
-    show('<div class="section-head">Save Your'
-         " Reading</div>")
+    show(f'<div class="section-head">{label}</div>')
     left, right = st.columns(2)
     with left:
         st.download_button(

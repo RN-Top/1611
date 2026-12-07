@@ -17,12 +17,24 @@ from data import codes as C
 from styles import render as R
 from views.common import bible
 from views.common import show
+from views.evidence import plain
+from views.save_bar import save_doc
+from save.sheets import notes_doc
 
 ALEF_BET = "אבגדהוזחטיכלמנסעפצקרשת"
 ATBASH = dict(zip(ALEF_BET, ALEF_BET[::-1]))
 
+# Plain lines of each card, for saving.
+NOTES = []
+
+
+def rec(line):
+    if NOTES:
+        NOTES[-1][1].append(line)
+
 
 def head(title, ref, tag):
+    NOTES.append((f"{title} ({tag})", []))
     show(
         f'<div class="card-title">{escape(title)}</div>'
         f'<span class="tag">{escape(tag)}</span>'
@@ -37,6 +49,7 @@ def verse(b, book, c, v, value=None):
     if value is not None:
         hits = hits_in(row[4], row[3], value)
     show(R.verse(row, hits))
+    rec(f"{R.ref_of(row)}: {plain(row[4])}")
     return row
 
 
@@ -49,7 +62,10 @@ def math(word, t):
         pairs.append((ch, mod(ch, t)))
     show(f'<p class="sum">{R.orig(word, t)}</p>')
     show(R.sum_line(pairs))
-    return sum(v for _, v in pairs)
+    total = sum(v for _, v in pairs)
+    nums = " + ".join(str(v) for _, v in pairs)
+    rec(f"{word} = {nums} = {total}")
+    return total
 
 
 def words_of(row, num):
@@ -66,6 +82,8 @@ def meaning(paras):
     show("".join(
         f"<p>{escape(p)}</p>" for p in paras
     ))
+    for p in paras:
+        rec(p)
 
 
 def genesis(b):
@@ -76,6 +94,7 @@ def genesis(b):
     total = row[5]
     show(f'<p class="sum">{total} = 37 × '
          f"{total // 37}</p>")
+    rec(f"Hebrew total: {total} = 37 × {total // 37}")
     meaning(C.GENESIS)
 
 
@@ -110,6 +129,7 @@ def sheshach(b):
         f' {R.orig(turned, "OT")}'
         f' ({R.orig(babel, "OT")}, Babel)</p>'
     )
+    rec(f"Atbash: {word} → {turned} ({babel}, Babel)")
     verse(b, "Jeremiah", 51, 41)
     meaning(C.SHESHACH)
 
@@ -123,6 +143,7 @@ def shiloh(b):
     show('<p class="sum">'
          + " + ".join(R.orig(w, "OT") for w in two)
          + f" = <b>{total}</b></p>")
+    rec(" + ".join(two) + f" = {total}")
     math(b.entry("OT", 4899)[0], "OT")
     meaning(C.SHILOH)
 
@@ -145,11 +166,13 @@ def fish(b):
         + " + ".join(str(n) for n in steps)
         + f" = <b>{sum(steps)}</b></p>"
     )
+    rec(f"1 + 2 + … + 17 = {sum(steps)}")
     meaning(C.FISH)
 
 
 def run():
     b = bible()
+    NOTES.clear()
     show(R.note(
         "Each card says where the idea comes"
         " from: the Bible itself, the rabbis,"
@@ -160,4 +183,6 @@ def run():
                  sheshach, shiloh, jesus, fish):
         with st.container(border=True):
             card(b)
+    save_doc(notes_doc("Scripture Codes", NOTES),
+             "page|codes")
     show(R.ornament())

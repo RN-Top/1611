@@ -48,10 +48,20 @@ def is_hebrew(word):
 
 def he_visual(word):
     """Hebrew letters only, right to left
-    turned into left to right order."""
+    turned into left to right order.
+    Punctuation before or after the word
+    stays where it is."""
     keep = [c for c in unicodedata.normalize("NFD", word)
             if unicodedata.category(c) != "Mn"]
-    return "".join(reversed(keep))
+    text = "".join(keep)
+    start = 0
+    while start < len(text) and not is_hebrew(text[start]):
+        start += 1
+    end = len(text)
+    while end > start and not is_hebrew(text[end - 1]):
+        end -= 1
+    core = text[start:end][::-1]
+    return text[:start] + core + text[end:]
 
 
 class Page:
@@ -155,14 +165,16 @@ def _write(pg, doc):
             center=True, after=8)
     pg.rule()
     pg.text(doc["title"], 56, center=True, after=10)
-    pg.text(f"For: {doc['for']}", 28, "italic",
-            "soft", center=True, after=0)
+    if doc["for"]:
+        pg.text(f"For: {doc['for']}", 28, "italic",
+                "soft", center=True, after=0)
     if doc["question"]:
         pg.text(doc["question"], 28, "italic", "soft",
                 center=True, after=0)
     pg.text(doc["date"], 26, "italic", "soft",
             center=True, after=26)
-    pg.seal(doc["number"])
+    if doc["number"] is not None:
+        pg.seal(doc["number"])
     pg.text(doc["opening"], 34, after=28)
     if doc["verse_text"]:
         pg.text(doc["verse_ref"], 30, color="red",
@@ -174,7 +186,12 @@ def _write(pg, doc):
     for head, body in doc["sections"]:
         pg.text(head.upper(), 34, color="red",
                 center=True, after=4)
-        pg.text(body, 32, after=26)
+        if isinstance(body, list):
+            for line in body:
+                pg.text(line, 30, after=8)
+            pg.y += 18
+        else:
+            pg.text(body, 32, after=26)
     if doc["counsel"]:
         pg.text("COUNSEL", 34, color="red",
                 center=True, after=4)

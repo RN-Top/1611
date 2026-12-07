@@ -17,6 +17,9 @@ from views import results
 from views.common import bible
 from views.common import show
 from views.reading_page import simple_of
+from views.save_bar import save_doc
+from save.sheets import name_doc
+from save.sheets import number_doc
 
 
 def name_to_number(b):
@@ -34,6 +37,8 @@ def name_to_number(b):
     NV.show_number(b, res, "any")
     results.all_matches(b, res["value"],
                         simple_of(res))
+    save_doc(name_doc(b, res, simple_of(res)),
+             f"page|any|{name}|{res['value']}")
 
 
 def number_to_words(b):
@@ -45,6 +50,8 @@ def number_to_words(b):
     value = int(value)
     show(R.seal(value))
     results.all_matches(b, value, value)
+    save_doc(number_doc(b, value),
+             f"page|num|{value}")
 
 
 def run():

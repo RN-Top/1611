@@ -3,14 +3,18 @@ methods, sources and honest limits."""
 
 from styles import render as R
 from views.common import show
+from views.save_bar import save_doc
+from save.sheets import notes_doc
+from save.sheets import plain_list
 
 USE = [
     ("Your Reading", "Type a name, a word, or a"
      " verse (like John 3:16). Add a question if"
      " you like. The app finds the number and"
      " what shares it, then tap Open the Book for"
-     " a reading. Under every reading you can"
-     " save it as a picture or a text file."),
+     " a reading. Under every reading, and at"
+     " the bottom of every tab, you can save"
+     " the page as a picture or a text file."),
     ("Any Name", "Name to number, number to"
      " words, or Two Names: two names side by"
      " side, what they share, what they count"
@@ -129,4 +133,11 @@ def run():
         "A sister to the Gematria Oracle"
         " (gemantria.streamlit.app)."
     ))
+    save_doc(notes_doc("How It Works", [
+        ("How to Use It",
+         [f"{a}. {b}" for a, b in USE]),
+        ("How the Counting Works", plain_list(HOW)),
+        ("Honest Limits", LIMITS),
+        ("Sources", SOURCES),
+    ]), "page|about")
     show(R.ornament())

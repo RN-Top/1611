@@ -30,6 +30,8 @@ from views.common import secret
 from views.common import show
 from views.evidence import plain
 from views.reading_view import show_reading
+from views.save_bar import save_doc
+from save.sheets import signs_doc
 
 THEMES = [
     "World news", "Weather and the earth",
@@ -231,3 +233,6 @@ def run():
     for s in stories:
         show_story(b, s, watch)
         show(R.ornament())
+    days = SC.numbers_of_day(stories)
+    save_doc(signs_doc(b, stories, watch, topic, days),
+             f"page|signs|{key}|{watch}")

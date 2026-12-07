@@ -107,6 +107,35 @@ def test_signs():
     assert "Signs of 14" in html
     assert "not in the King James" in html
     assert "in 2 stories" in html
+    assert "[download:Save as picture]" in html
+
+
+def test_save_everywhere():
+    """Every tab ends with save buttons,
+    and every picture is a real PNG."""
+    cases = [
+        ("views.reading_page", {"phrase": "David"}),
+        ("views.reading_page",
+         {"phrase": "John 3:16"}),
+        ("views.name_page", {"any_name": "Ruth"}),
+        ("views.name_page",
+         {"any_way": "Number to words"}),
+        ("views.name_page",
+         {"any_way": "Two names",
+          "pair_a": "Erin", "pair_b": "David"}),
+        ("views.beast_page", {}),
+        ("views.codes_page", {}),
+        ("views.about_page", {}),
+    ]
+    for mod, state in cases:
+        st = fresh()
+        st.session_state.update(state)
+        html = run_tab(mod, st)
+        assert "[download:Save as picture]" in html, mod
+        assert "[download:Save as text]" in html, mod
+        png = st.saved[0][1]
+        assert png[:4] == b"\x89PNG", mod
+        assert st.saved[1][1], mod
 
 
 def test_other_tabs():

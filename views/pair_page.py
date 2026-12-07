@@ -17,6 +17,8 @@ from views import results
 from views.common import show
 from views.evidence import gather
 from views.reading_view import show_reading
+from views.save_bar import save_doc
+from save.sheets import pair_doc
 
 NOTE = (
     "A reading of two names side by side."
@@ -131,7 +133,8 @@ def run(b):
         NV.parts_table(rc)
 
     show(R.section("What They Share"))
-    for line in shared(a, ra, c, rc):
+    common = shared(a, ra, c, rc)
+    for line in common:
         show(R.note(line))
 
     res = together_res(a, ra, c, rc)
@@ -150,4 +153,6 @@ def run(b):
 
     show(R.section(f"Together: {value}"))
     results.all_matches(b, value, res["simple"])
+    save_doc(pair_doc(b, a, ra, c, rc, common),
+             f"page|pair|{a}|{c}|{value}")
     show(R.ornament())

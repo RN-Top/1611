@@ -16,6 +16,8 @@ from views.common import bible
 from views.common import show
 from views.evidence import gather
 from views.reading_view import show_reading
+from views.save_bar import save_doc
+from save.sheets import name_doc
 
 
 def _from_link():
@@ -74,4 +76,6 @@ def run():
     show(R.section("What Shares Your Number"))
     results.all_matches(b, res["value"],
                         simple_of(res))
+    save_doc(name_doc(b, res, simple_of(res)),
+             f"page|read|{phrase}|{res['value']}")
     show(R.ornament())
