@@ -244,6 +244,36 @@ header[data-testid="stHeader"] {
   margin-top: 0.4rem;
 }
 
+/* ---------- Two names ---------- */
+
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1rem 0 0.2rem;
+}
+.pair-side {
+  flex: 1;
+  text-align: center;
+  border: 1px solid var(--rule);
+  padding: 0.6rem 0.4rem;
+}
+.pair-name {
+  font-family: var(--caps);
+  font-size: 1.1rem;
+}
+.pair-orig { margin: 0.2rem 0; }
+.pair-num {
+  color: var(--red);
+  font-family: var(--caps);
+  font-size: 1.8rem;
+}
+.pair-plus {
+  color: var(--red);
+  font-size: 1.6rem;
+}
+
 /* ---------- Tables ---------- */
 
 table.kj {

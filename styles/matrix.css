@@ -55,7 +55,7 @@
   text-shadow: var(--glow);
 }
 .kj-title .red,
-.seal-num,
+.seal-num, .pair-num, .pair-plus,
 .vnum, .vref, .hit, .card-ref,
 .reading h3, .pilcrow, table.kj td.num {
   color: var(--red) !important;

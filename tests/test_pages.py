@@ -75,6 +75,17 @@ def test_any_name():
     assert "יהוה" in html or "H3068" in html
 
 
+def test_two_names():
+    st = fresh()
+    st.session_state["any_way"] = "Two names"
+    st.session_state["pair_a"] = "David"
+    st.session_state["pair_b"] = "Ruth"
+    html = run_tab("views.name_page", st)
+    assert 'class="pair-num">14<' in html
+    assert "Together" in html
+    assert "ANTHROPIC_API_KEY" in html
+
+
 def test_other_tabs():
     for mod in ("views.beast_page",
                 "views.codes_page",
