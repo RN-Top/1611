@@ -78,6 +78,12 @@
 }
 
 table.kj td { border-bottom-color: #0E4D22; }
+table.grid td { border-color: #0E4D22; }
+table.grid td.on {
+  color: var(--red) !important;
+  border-color: var(--ink);
+  text-shadow: var(--glow);
+}
 
 /* inputs and menus */
 .stTextInput input,

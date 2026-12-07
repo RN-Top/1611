@@ -218,6 +218,23 @@ def nt_dedupe(tokens):
             t[3] = ["χξϛ"]
     return tokens
 
+def nt_order(tokens):
+    """The Greek words in the order of the
+    Greek text (by their src numbers)."""
+    placed, loose = {}, []
+    for t in tokens:
+        if not isinstance(t, list) or not t[3]:
+            continue
+        srcs = [int(x) for x in t[4].split()
+                if x.isdigit()]
+        if len(srcs) == len(t[3]):
+            for n, w in zip(srcs, t[3]):
+                placed.setdefault(n, w)
+        else:
+            loose.extend(t[3])
+    return [placed[n] for n in sorted(placed)] + loose
+
+
 # ---------- Strong's dictionaries ----------
 
 
@@ -291,10 +308,13 @@ def main(src):
                 if not words:
                     missing += 1
                 r[2] = align_ot(r[2], words)
+                # the Hebrew words in their own order
+                r.append([w for w, _ in words])
             ot[name] = pack(rows)
         else:
             for r in rows:
                 r[2] = nt_dedupe(r[2])
+                r.append(nt_order(r[2]))
             nt[name] = pack(rows)
     print("OT verses with no Hebrew:", missing)
     write(OUT / "bible/ot.json.gz", ot)

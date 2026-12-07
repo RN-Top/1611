@@ -74,11 +74,11 @@ class Bible:
         for book in NAMES:
             if testament(book) != t:
                 continue
-            for c, v, toks in books[book]:
+            for c, v, toks, orig in books[book]:
                 i = len(self.verses)
                 total = K.verse_total(toks, t)
                 self.verses.append(
-                    (book, c, v, t, toks, total)
+                    (book, c, v, t, toks, total, orig)
                 )
                 self.where[(book, c, v)] = i
                 self.by_total[total].append(i)

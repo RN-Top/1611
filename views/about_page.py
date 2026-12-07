@@ -20,6 +20,14 @@ USE = [
      " side, what they share, what they count"
      " to together, and a reading of the"
      " pair."),
+    ("Counting", "Type a verse, chapter or whole"
+     " book. The app counts its words and"
+     " letters, tests the sevens, finds twin"
+     " verses, mirrors (words and numbers that"
+     " read the same both ways), alphabet poems,"
+     " and hidden words spelled by every n-th"
+     " letter. Every find is set beside what"
+     " chance alone would give."),
     ("666", "Revelation 13:18, the Greek letters"
      " behind it, and what history made of it."),
     ("Signs", "Pick a theme or topic. The app"
@@ -85,6 +93,10 @@ LIMITS = [
     " anything.",
     "The app never ties a living person to"
     " 666 or the beast.",
+    "Hidden-word searches find almost any"
+    " short word in a long passage. That is why"
+    " the Counting tab always shows what chance"
+    " would give.",
     "The King James text here is the 1769"
     " Oxford edition, the one printed today;"
     " the 1611 first edition used older"

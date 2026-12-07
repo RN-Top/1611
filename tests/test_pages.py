@@ -138,6 +138,29 @@ def test_save_everywhere():
         assert st.saved[1][1], mod
 
 
+def test_counting():
+    for passage in ("Genesis 1", "Psalm 119",
+                    "John 1:1-14"):
+        st = fresh()
+        st.session_state["count_text"] = passage
+        st.session_state["count_skip"] = 200
+        st.session_state["count_word"] = "light"
+        html = run_tab("views.counting_page", st)
+        assert "Twin Verses" in html, passage
+        assert "Mirrors" in html, passage
+        assert "Hidden Words" in html, passage
+        assert "chance" in html, passage
+        assert "[download:Save as picture]" in html
+    st = fresh()
+    st.session_state["count_text"] = "Psalm 119"
+    html = run_tab("views.counting_page", st)
+    assert "22 of 22 Hebrew" in html
+    st = fresh()
+    st.session_state["count_text"] = "Nowhere 9"
+    html = run_tab("views.counting_page", st)
+    assert "not found" in html
+
+
 def test_other_tabs():
     for mod in ("views.beast_page",
                 "views.codes_page",

@@ -1,7 +1,8 @@
 """The 1611 Oracle: the King James Bible,
 counted in its Hebrew and Greek.
 
-Six tabs: your reading, any name, 666,
+Seven tabs: your reading, any name,
+counting (patterns and hidden words), 666,
 signs in the news, scripture codes, and
 how it works.
 """
@@ -13,6 +14,7 @@ from styles.loader import load_page
 from views import about_page
 from views import beast_page
 from views import codes_page
+from views import counting_page
 from views import name_page
 from views import reading_page
 from views import signs_page
@@ -30,16 +32,19 @@ matrix = st.toggle("Matrix", value=True,
                    key="matrix")
 load_page(matrix)
 
-(tab_read, tab_name, tab_666, tab_signs,
- tab_codes, tab_how) = st.tabs([
-    "Your Reading", "Any Name", "666", "Signs",
-    "Scripture Codes", "How It Works",
+(tab_read, tab_name, tab_count, tab_666,
+ tab_signs, tab_codes, tab_how) = st.tabs([
+    "Your Reading", "Any Name", "Counting", "666",
+    "Signs", "Scripture Codes", "How It Works",
 ])
 
 # The other tabs are drawn first: the
 # reading tab may end early with "return".
 with tab_name:
     name_page.run()
+
+with tab_count:
+    counting_page.run()
 
 with tab_666:
     beast_page.run()

@@ -274,6 +274,27 @@ header[data-testid="stHeader"] {
   font-size: 1.6rem;
 }
 
+/* ---------- Letter grid (hidden words) ---------- */
+
+table.grid {
+  border-collapse: collapse;
+  margin: 0.4rem auto 1rem;
+  font-size: 1rem;
+}
+table.grid td {
+  width: 1.3em;
+  height: 1.3em;
+  text-align: center;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--ink-soft);
+}
+table.grid td.on {
+  color: var(--red);
+  font-weight: bold;
+  border: 1px solid var(--red);
+}
+
 /* ---------- Tables ---------- */
 
 table.kj {

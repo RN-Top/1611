@@ -9,7 +9,9 @@ data/bible/nt.json.gz  King James New
 data/strongs/*.json.gz  Strong's Hebrew
     and Greek dictionaries.
 
-A verse is [chapter, verse, tokens].
+A verse is [chapter, verse, tokens, words]
+(words: the Hebrew or Greek words in their
+own order, for letter patterns).
 A token is plain text (a str) or a word:
 [english, flag, strongs_numbers, words].
 flag: '' plain, 'i' italic (added by the
