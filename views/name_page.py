@@ -1,0 +1,57 @@
+"""The Any Name tab. Two directions:
+
+- Name to number: any name or word, its
+  number, and what shares it.
+- Number to words: any number, and the
+  Bible words and verses that reach it.
+"""
+
+import streamlit as st
+
+from styles import render as R
+from views import number_view as NV
+from views import results
+from views.common import bible
+from views.common import show
+from views.reading_page import simple_of
+
+
+def name_to_number(b):
+    name = st.text_input(
+        "Any name or word",
+        placeholder="e.g. Ruth, Gabriel, Emma",
+        key="any_name",
+    )
+    if not name.strip():
+        return
+    res = NV.resolve(b, name, "any")
+    if not res["value"]:
+        show(R.note("Nothing to count yet."))
+        return
+    NV.show_number(b, res, "any")
+    results.all_matches(b, res["value"],
+                        simple_of(res))
+
+
+def number_to_words(b):
+    value = st.number_input(
+        "Any number", min_value=1,
+        max_value=99999, value=26, step=1,
+        key="any_number",
+    )
+    value = int(value)
+    show(R.seal(value))
+    results.all_matches(b, value, value)
+
+
+def run():
+    b = bible()
+    way = st.radio(
+        "Which way?",
+        ["Name to number", "Number to words"],
+        horizontal=True, key="any_way",
+    )
+    if way == "Name to number":
+        name_to_number(b)
+    else:
+        number_to_words(b)

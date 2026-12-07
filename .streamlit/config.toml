@@ -1,0 +1,12 @@
+# Always the light paper look, even when
+# a phone is in dark mode.
+[theme]
+base = "light"
+primaryColor = "#A1261B"
+backgroundColor = "#F6EEDB"
+secondaryBackgroundColor = "#EADFC2"
+textColor = "#1C1712"
+font = "serif"
+
+[client]
+toolbarMode = "minimal"

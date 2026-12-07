@@ -1,0 +1,376 @@
+/* The 1611 Oracle: a page from an old
+   printed Bible. Cream paper, black ink,
+   red initials and verse numbers. */
+
+:root {
+  --paper: #F6EEDB;
+  --paper-deep: #EADFC2;
+  --ink: #1C1712;
+  --ink-soft: #4A3F33;
+  --red: #A1261B;
+  --rule: #2A2119;
+  --table: #D9CBA6;
+  --body: "IM Fell English", "EB Garamond",
+    Georgia, serif;
+  --caps: "IM Fell English SC", "IM Fell English",
+    Georgia, serif;
+  --black: "UnifrakturMaguntia",
+    "IM Fell English", serif;
+  --hebrew: "Frank Ruhl Libre", "Times New Roman",
+    serif;
+  --greek: "GFS Didot", "EB Garamond", serif;
+}
+
+/* ---------- The desk and the page ---------- */
+
+.stApp {
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      #E3D5B2 0%, var(--table) 70%);
+  color: var(--ink);
+}
+
+header[data-testid="stHeader"] {
+  background: transparent;
+}
+
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  max-width: 800px;
+  margin: 2rem auto 3rem;
+  padding: 3.2rem 2.6rem 3rem;
+  background:
+    radial-gradient(ellipse at 30% 20%,
+      rgba(255,255,255,0.45), transparent 60%),
+    radial-gradient(ellipse at 80% 90%,
+      rgba(160,120,60,0.10), transparent 55%),
+    var(--paper);
+  border: 3px double var(--rule);
+  outline: 1px solid var(--rule);
+  outline-offset: -12px;
+  box-shadow:
+    0 2px 0 #CDBB92,
+    0 10px 30px rgba(60,40,10,0.25);
+  position: relative;
+}
+
+/* corner flowers */
+.block-container::before,
+.block-container::after,
+[data-testid="stMainBlockContainer"]::before,
+[data-testid="stMainBlockContainer"]::after {
+  content: "❦";
+  position: absolute;
+  color: var(--red);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.block-container::before,
+[data-testid="stMainBlockContainer"]::before {
+  top: 16px; left: 20px;
+}
+.block-container::after,
+[data-testid="stMainBlockContainer"]::after {
+  bottom: 16px; right: 20px;
+  transform: rotate(180deg);
+}
+
+@media (max-width: 640px) {
+  .block-container,
+  [data-testid="stMainBlockContainer"] {
+    margin: 0.6rem auto 1.5rem;
+    padding: 2.4rem 1.1rem 2.2rem;
+  }
+}
+
+/* ---------- Type ---------- */
+
+.stApp, .stApp p, .stApp li, .stApp label,
+.stApp input, .stApp textarea,
+.stApp button, .stApp span, .stApp div {
+  font-family: var(--body);
+}
+
+.stApp p, .stApp li {
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+/* keep Streamlit's own icons in their font */
+.stApp [data-testid="stIconMaterial"],
+.stApp .material-symbols-rounded {
+  font-family: "Material Symbols Rounded" !important;
+}
+
+/* ---------- Title ---------- */
+
+.stApp .kj-title,
+.kj-title {
+  font-family: var(--black);
+  font-size: 2.9rem;
+  text-align: center;
+  margin: 0.2rem 0 0;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.kj-title .red { color: var(--red); }
+
+.stApp .kj-sub,
+.kj-sub {
+  font-family: var(--caps);
+  text-align: center;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin: 0.4rem 0 0.2rem;
+}
+
+.kj-rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  height: 4px;
+  margin: 0.9rem 0;
+}
+
+.ornament {
+  text-align: center;
+  color: var(--red);
+  letter-spacing: 0.6em;
+  margin: 1.2rem 0;
+  font-size: 1.1rem;
+}
+
+.section-head {
+  font-family: var(--caps);
+  text-align: center;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  margin: 1.6rem 0 0.6rem;
+  padding: 0.25rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.stApp .note,
+.note {
+  font-style: italic;
+  color: var(--ink-soft);
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* ---------- Red initial (drop cap) ---------- */
+
+.stApp .dropcap,
+.dropcap {
+  font-size: 1.08rem;
+}
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--black);
+  color: var(--red);
+  font-size: 3.4rem;
+  line-height: 0.85;
+  padding: 0.25rem 0.4rem 0 0;
+}
+
+/* ---------- Verses ---------- */
+
+.stApp .verse,
+.verse {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  margin: 0.3rem 0 0.8rem;
+  text-align: left;
+}
+@media (min-width: 641px) {
+  .verse { text-align: justify; }
+}
+.vref {
+  font-family: var(--caps);
+  color: var(--red);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+.vnum {
+  color: var(--red);
+  font-size: 0.75em;
+  vertical-align: super;
+  margin-right: 0.3em;
+}
+.added { font-style: italic; }
+.lord { font-variant: small-caps; }
+.ptitle { font-style: italic; color: var(--ink-soft); }
+.hit {
+  color: var(--red);
+  border-bottom: 1px solid var(--red);
+}
+.pilcrow { color: var(--red); }
+
+/* ---------- Hebrew and Greek ---------- */
+
+.he {
+  font-family: var(--hebrew);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-size: 1.25em;
+}
+.gr {
+  font-family: var(--greek);
+  font-size: 1.1em;
+}
+
+/* ---------- The number ---------- */
+
+.seal {
+  text-align: center;
+  margin: 1rem auto 0.6rem;
+}
+.seal-num {
+  display: inline-block;
+  font-family: var(--caps);
+  font-size: 2.6rem;
+  color: var(--red);
+  border: 3px double var(--red);
+  border-radius: 50%;
+  min-width: 5.5rem;
+  padding: 0.8rem 1rem;
+  line-height: 1;
+}
+.stApp .seal-how,
+.seal-how {
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Tables ---------- */
+
+table.kj {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+  font-size: 1rem;
+}
+table.kj th {
+  font-family: var(--caps);
+  font-weight: normal;
+  text-align: left;
+  border-bottom: 2px solid var(--rule);
+  padding: 0.3rem 0.4rem;
+}
+table.kj td {
+  border-bottom: 1px solid #CDBF9C;
+  padding: 0.35rem 0.4rem;
+  vertical-align: top;
+}
+table.kj td.num {
+  color: var(--red);
+  text-align: right;
+  white-space: nowrap;
+}
+.small {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  border: 1px solid var(--rule);
+  outline: 1px solid var(--rule);
+  outline-offset: 3px;
+  padding: 1rem 1.1rem 0.6rem;
+  margin: 1.4rem 0.2rem;
+  background: rgba(255,255,255,0.25);
+}
+.card-title {
+  font-family: var(--caps);
+  font-size: 1.25rem;
+}
+.card-ref {
+  color: var(--red);
+  font-family: var(--caps);
+  font-size: 0.95rem;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 0 0.4rem;
+  margin-top: 0.2rem;
+}
+.stApp .sum,
+.sum {
+  text-align: center;
+  font-size: 1.05rem;
+}
+.sum b { color: var(--red); }
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+  border-radius: 0;
+}
+[data-testid="stVerticalBlockBorderWrapper"]
+  > div {
+  border-color: var(--rule) !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- The reading ---------- */
+
+.reading h3 {
+  font-family: var(--caps);
+  color: var(--red);
+  font-weight: normal;
+  font-size: 1.15rem;
+  margin: 1.1rem 0 0.2rem;
+}
+.stApp .reading-title,
+.reading-title {
+  font-family: var(--black);
+  font-size: 1.9rem;
+  text-align: center;
+  margin: 0.4rem 0;
+}
+
+/* ---------- Streamlit parts ---------- */
+
+.stTabs [data-baseweb="tab-list"] {
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.stTabs [data-baseweb="tab"] p {
+  font-family: var(--caps);
+  font-size: 1rem;
+}
+.stTabs [aria-selected="true"] p {
+  color: var(--red);
+}
+
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+  background: #FFFBF0;
+  color: var(--ink);
+  border-radius: 0;
+}
+
+.stButton button {
+  border-radius: 0;
+  border: 1px solid var(--red);
+  color: var(--red);
+  background: transparent;
+  font-family: var(--caps);
+}
+.stButton button:hover {
+  background: var(--red);
+  color: var(--paper);
+}
+
+[data-testid="stExpander"] details {
+  border-radius: 0;
+  border-color: var(--rule);
+  background: rgba(255,255,255,0.2);
+}
