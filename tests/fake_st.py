@@ -46,6 +46,9 @@ def make(secrets=None, press=()):
     def number_input(label, key=None, value=0, **_):
         return _value(key, value)
 
+    def toggle(label, value=False, key=None, **_):
+        return _value(key, value)
+
     def radio(label, options, key=None, **_):
         return _value(key, options[0])
 
@@ -80,6 +83,7 @@ def make(secrets=None, press=()):
     st.text_input = text_input
     st.number_input = number_input
     st.radio = radio
+    st.toggle = toggle
     st.selectbox = selectbox
     st.button = button
     st.expander = box

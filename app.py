@@ -22,9 +22,13 @@ st.set_page_config(
     page_icon="📖",
     layout="centered",
 )
-load_page()
-
 st.markdown(R.title(), unsafe_allow_html=True)
+
+# Matrix mode is the main look; switch it
+# off for the 1611 printed page.
+matrix = st.toggle("Matrix", value=True,
+                   key="matrix")
+load_page(matrix)
 
 (tab_read, tab_name, tab_666, tab_signs,
  tab_codes, tab_how) = st.tabs([

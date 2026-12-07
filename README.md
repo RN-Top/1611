@@ -163,7 +163,7 @@ data/            book names, card texts, and the packed data
   bible/         King James + Hebrew/Greek words (ot, nt)
   strongs/       Strong's Hebrew and Greek dictionaries
 views/           one file per tab, plus shared pieces
-styles/          the 1611 page look (CSS) and HTML pieces
+styles/          Matrix mode, the 1611 page look (CSS), HTML pieces
 tests/           checks for the numbers, the text and every tab
 tools/           rebuilds the packed data from the sources
 .streamlit/      theme (always light)

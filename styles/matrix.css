@@ -1,0 +1,148 @@
+/* Matrix mode: black screen, glowing
+   green letters, falling code. Loaded
+   after page.css and overrides it. */
+
+:root {
+  --paper: rgba(0, 8, 2, 0.8);
+  --ink: #33FF66;
+  --ink-soft: #1FAF4A;
+  --red: #B6FFC8;
+  --rule: #1FAF4A;
+  --table: #000;
+  --body: "Share Tech Mono", "Courier New",
+    monospace;
+  --caps: "Share Tech Mono", "Courier New",
+    monospace;
+  --black: "Share Tech Mono", "Courier New",
+    monospace;
+  --glow: 0 0 6px rgba(51, 255, 102, 0.7);
+}
+
+.stApp {
+  background: #000;
+  color: var(--ink);
+}
+
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  outline: 1px solid rgba(31, 175, 74, 0.4);
+  box-shadow: 0 0 24px rgba(51, 255, 102, 0.25);
+  z-index: 1;
+}
+
+.block-container::before,
+.block-container::after,
+[data-testid="stMainBlockContainer"]::before,
+[data-testid="stMainBlockContainer"]::after {
+  content: "◈";
+  color: var(--ink);
+}
+
+.stApp, .stApp p, .stApp li, .stApp label,
+.stApp span, .stApp div, .stApp td,
+.stApp th, .stApp a {
+  color: var(--ink);
+}
+
+.stApp a { text-decoration: underline; }
+
+.stApp .kj-title,
+.kj-title {
+  font-size: 2.2rem;
+  letter-spacing: 0.08em;
+  text-shadow: var(--glow);
+}
+.kj-title .red,
+.seal-num,
+.vnum, .vref, .hit, .card-ref,
+.reading h3, .pilcrow, table.kj td.num {
+  color: var(--red) !important;
+  text-shadow: var(--glow);
+}
+
+.dropcap::first-letter {
+  color: var(--red);
+  text-shadow: var(--glow);
+}
+
+.seal-num {
+  border-color: var(--ink);
+  box-shadow: 0 0 14px rgba(51, 255, 102, 0.5);
+}
+
+.he, .gr {
+  color: var(--red) !important;
+  text-shadow: var(--glow);
+}
+
+table.kj td { border-bottom-color: #0E4D22; }
+
+/* inputs and menus */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+[data-baseweb="select"] > div {
+  background: #000 !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule) !important;
+}
+[data-baseweb="popover"] li,
+[data-baseweb="popover"] ul {
+  background: #000 !important;
+  color: var(--ink) !important;
+}
+.stButton button {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.stButton button:hover {
+  background: var(--ink);
+  color: #000;
+}
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] summary {
+  background: rgba(0, 20, 6, 0.6);
+  border-color: var(--rule);
+}
+.stTabs [aria-selected="true"] p {
+  color: var(--red);
+  text-shadow: var(--glow);
+}
+
+/* ---------- The falling code ---------- */
+
+.rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.rain span {
+  position: absolute;
+  top: -480px;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 15px;
+  line-height: 17px;
+  color: #33FF66;
+  opacity: 0.55;
+  text-shadow: 0 0 5px #33FF66;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  -webkit-mask-image: linear-gradient(
+    to bottom, transparent, #000 70%, #fff);
+  mask-image: linear-gradient(
+    to bottom, transparent, #000 70%, #fff);
+}
+@keyframes fall {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100vh + 520px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rain span { animation: none; top: 0; }
+}
