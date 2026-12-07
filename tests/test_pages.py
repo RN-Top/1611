@@ -149,6 +149,12 @@ def test_reading_with_fake_api():
     finally:
         I.reading = real
     assert "The Letter" in RV_html
+    assert "[download:Save as picture]" in RV_html
+    assert "[download:Save as text]" in RV_html
+    png = st.saved[0][1]
+    assert png[:4] == b"\x89PNG"
+    text = st.saved[1][1].decode("utf-8")
+    assert "For: David" in text
 
 
 def main():

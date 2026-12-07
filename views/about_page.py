@@ -9,7 +9,8 @@ USE = [
      " verse (like John 3:16). Add a question if"
      " you like. The app finds the number and"
      " what shares it, then tap Open the Book for"
-     " a reading."),
+     " a reading. Under every reading you can"
+     " save it as a picture or a text file."),
     ("Any Name", "Name to number, number to"
      " words, or Two Names: two names side by"
      " side, what they share, what they count"

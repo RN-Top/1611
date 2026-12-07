@@ -16,6 +16,7 @@ from bible.matches import hits_in
 from styles import render as R
 from views.common import secret
 from views.common import show
+from views.save_bar import save_bar
 
 HEADS = {
     "literal": "The Letter",
@@ -32,7 +33,7 @@ def _para(text):
     )
 
 
-def draw(r, refs, value):
+def draw(r, refs, value, ev=None, key=""):
     show(f'<p class="reading-title">'
          f"{escape(r['title'] or 'Your Reading')}</p>")
     if r["opening"]:
@@ -58,6 +59,7 @@ def draw(r, refs, value):
     if r["caution"]:
         show(R.note(r["caution"]))
     show(R.note("For reflection, not prophecy."))
+    save_bar(r, ev or {}, row, value, key)
 
 
 def show_reading(evidence, refs, value, key,
@@ -73,7 +75,7 @@ def show_reading(evidence, refs, value, key,
         return
     store = st.session_state.setdefault("readings", {})
     if key in store:
-        draw(store[key], refs, value)
+        draw(store[key], refs, value, evidence, key)
         return
     if not st.button("Open the Book",
                      key=f"{place}_open"):
@@ -90,4 +92,4 @@ def show_reading(evidence, refs, value, key,
             st.error(f"The reading could not be"
                      f" made. Details: {e}")
             return
-    draw(store[key], refs, value)
+    draw(store[key], refs, value, evidence, key)

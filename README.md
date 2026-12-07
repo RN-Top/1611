@@ -117,7 +117,11 @@ something.
    English word stands for more than one Hebrew
    or Greek word, choose which one.
 3. Tap **Open the Book** for the reading.
-4. Unfold **What Shares Your Number** for the
+4. Under every reading (Your Reading, Two
+   Names and Signs), tap **Save as picture**
+   (PNG, in the look you are using) or
+   **Save as text**.
+5. Unfold **What Shares Your Number** for the
    Bible words, dictionary words and whole
    verses with the same number.
 
@@ -164,6 +168,8 @@ data/            book names, card texts, and the packed data
   strongs/       Strong's Hebrew and Greek dictionaries
 views/           one file per tab, plus shared pieces
 styles/          Matrix mode, the 1611 page look (CSS), HTML pieces
+save/            a reading as a picture (PNG) or text file
+assets/fonts/    fonts for the pictures (SIL Open Font License)
 tests/           checks for the numbers, the text and every tab
 tools/           rebuilds the packed data from the sources
 .streamlit/      theme (always light)

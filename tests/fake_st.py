@@ -86,6 +86,22 @@ def make(secrets=None, press=()):
     st.toggle = toggle
     st.selectbox = selectbox
     st.button = button
+    def columns(n):
+        k = n if isinstance(n, int) else len(n)
+        return [box() for _ in range(k)]
+
+    def download_button(label, data=None, **_):
+        st.shown.append(f"[download:{label}]")
+        st.saved.append((label, data, _))
+        return False
+
+    def cache_data(**_):
+        return lambda f: f
+
+    st.saved = []
+    st.columns = columns
+    st.download_button = download_button
+    st.cache_data = cache_data
     st.expander = box
     st.container = box
     st.spinner = box

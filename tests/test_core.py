@@ -105,6 +105,28 @@ def test_render():
     ).endswith("I_Samuel.1.1")
 
 
+def test_saving():
+    from save.picture import to_png
+    from save.text import file_name
+    from save.text import to_text
+    doc = {
+        "title": "Light", "for": "Erin & Rae!",
+        "question": "", "number": 14,
+        "date": "December 7, 2026",
+        "opening": "Words.", "verse_ref": "Ruth 4:17",
+        "verse_text": "And the women her"
+        " neighbours gave it a name",
+        "key_word": "דָּוִד (David), beloved.",
+        "sections": [("The Letter", "Text.")],
+        "counsel": "Go gently.", "caution": "",
+    }
+    for look in ("page", "matrix"):
+        assert to_png(doc, look)[:4] == b"\x89PNG"
+    assert "For: Erin & Rae!" in to_text(doc)
+    assert file_name(doc, "png") == (
+        "1611 reading - Erin Rae.png")
+
+
 def main():
     tests = [v for k, v in globals().items()
              if k.startswith("test_")]
