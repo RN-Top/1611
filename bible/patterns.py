@@ -334,3 +334,71 @@ def mirror_ends(rows):
         if a[5] == z[5] or str(a[5]) == str(z[5])[::-1]:
             out.append((a, z))
     return out
+
+
+def els_many(text, words, max_skip, min_skip=2):
+    """Like els() for several words at once,
+    cutting the letters only once per skip.
+    {word: [(start, skip)]}"""
+    out = {w: [] for w in words}
+    words = [w for w in words if len(w) >= 2]
+    if not text or not words:
+        return out
+    short = min(len(w) for w in words)
+    top = min(max_skip, (len(text) - 1) // (short - 1))
+    jobs = []
+    for w in words:
+        jobs.append((w, w, 1, len(w)))
+        if w[::-1] != w:
+            jobs.append((w, w[::-1], -1, len(w)))
+    for d in range(min_skip, top + 1):
+        for r in range(d):
+            line = text[r::d]
+            for w, target, sign, L in jobs:
+                k = line.find(target)
+                while k >= 0:
+                    start = r + k * d
+                    if sign < 0:
+                        start += (L - 1) * d
+                    out[w].append((start, sign * d))
+                    k = line.find(target, k + 1)
+    return out
+
+
+def span(hit, L):
+    start, skip = hit
+    end = start + (L - 1) * skip
+    return min(start, end), max(start, end)
+
+
+def pairs(hits1, L1, hits2, L2, window):
+    """Hits of two words whose letters lie
+    within `window` letters of each other.
+    Returns [(gap, hit1, hit2)], closest
+    first."""
+    import bisect
+    spans2 = sorted((span(h, L2), h) for h in hits2)
+    lows = [s[0][0] for s in spans2]
+    out = []
+    for h1 in hits1:
+        a, z = span(h1, L1)
+        lo = bisect.bisect_left(lows, a - window - 20000)
+        for (b0, b1), h2 in spans2[lo:]:
+            if b0 > z + window:
+                break
+            gap = max(0, b0 - z, a - b1)
+            if gap <= window:
+                out.append((gap, h1, h2))
+    out.sort(key=lambda x: (x[0], abs(x[1][1])))
+    return out
+
+
+def pair_chance(n1, L1, n2, L2, window, size,
+                avg1, avg2):
+    """Rough number of close pairs expected
+    if the two words were placed at random:
+    n1 * n2 * reach / size."""
+    if not size:
+        return 0.0
+    reach = 2 * window + avg1 + avg2
+    return n1 * n2 * min(reach, size) / size

@@ -55,6 +55,8 @@ def analyse(text):
     runs = P.mirror_runs(letters)
     return {
         "label": label, "t": t,
+        "ts": sorted({r[3] for r in rows},
+                     reverse=True),
         "ids": ids_of(b, rows),
         "stats": st_,
         "facts": {k: P.facts(v) for k, v in st_.items()
@@ -103,38 +105,104 @@ def target(text, t):
     return ""
 
 
-@st.cache_data(show_spinner=False, max_entries=48)
-def hidden(text, word, max_skip):
-    """ELS search: (hits, expected)."""
+def rows_t(text, t):
+    """The passage's verses in one alphabet
+    (a Whole Bible search reads the Hebrew
+    and the Greek apart)."""
     b = bible()
     _, rows = rows_of(b, text)
+    return b, [r for r in rows if r[3] == t]
+
+
+def skip_for(letters, wanted):
+    """Big passages get a smaller top skip so
+    the search stays quick."""
+    if letters > 300_000:
+        return min(wanted, 300)
+    if letters > 100_000:
+        return min(wanted, 1000)
+    return wanted
+
+
+@st.cache_data(show_spinner=False, max_entries=24)
+def scan_all(text, t, max_skip):
+    """The common words, all in one pass.
+    [(name, word, found, chance)]"""
+    b, rows = rows_t(text, t)
+    letters, _ = P.stream(rows)
+    words = [(n, P.norm(w, t)) for n, w in SCAN[t]]
+    hits = P.els_many(letters, [w for _, w in words],
+                      max_skip)
+    return [
+        (n, w, len(hits[w]),
+         round(P.els_chance(letters, w, max_skip), 1))
+        for n, w in words
+    ]
+
+
+@st.cache_data(show_spinner=False, max_entries=48)
+def hidden(text, t, word, max_skip):
+    """One word: (found, chance, first hits
+    as (start, skip, verse id))."""
+    b, rows = rows_t(text, t)
     letters, where = P.stream(rows)
     hits = P.els(letters, word, max_skip)
+    hits.sort(key=lambda h: abs(h[1]))
     expect = P.els_chance(letters, word, max_skip)
     ids = ids_of(b, rows)
-    first = [
-        (start, skip, ids[where[start]])
-        for start, skip in hits[:12]
-    ]
+    first = [(s_, k, ids[where[s_]])
+             for s_, k in hits[:12]]
     return len(hits), round(expect, 1), first
 
 
 @st.cache_data(show_spinner=False, max_entries=24)
-def grid(text, start, skip, size, width=None):
-    """Rows of letters around a hit, so the
-    word stands in a column."""
-    b = bible()
-    _, rows = rows_of(b, text)
+def pair_search(text, t, w1, w2, max_skip, window):
+    """Two words hidden close together:
+    (close pairs, chance, closest few as
+    (gap, hit1, hit2, verse id))."""
+    b, rows = rows_t(text, t)
+    letters, where = P.stream(rows)
+    h = P.els_many(letters, [w1, w2], max_skip)
+    h1, h2 = h[w1], h[w2]
+    found = P.pairs(h1, len(w1), h2, len(w2), window)
+    avg = [
+        sum(abs(k) for _, k in hs) / max(len(hs), 1)
+        * (len(w) - 1)
+        for hs, w in ((h1, w1), (h2, w2))
+    ]
+    expect = P.pair_chance(
+        len(h1), len(w1), len(h2), len(w2), window,
+        len(letters), avg[0], avg[1])
+    ids = ids_of(b, rows)
+    top = [(g, x, y, ids[where[x[0]]])
+           for g, x, y in found[:6]]
+    return len(found), round(expect, 1), top
+
+
+@st.cache_data(show_spinner=False, max_entries=24)
+def grid(text, t, paths, width):
+    """Rows of letters around one or two
+    hits, laid out `width` letters to a row,
+    so a word with that skip stands in a
+    column. paths: ((start, skip, size),)"""
+    _, rows = rows_t(text, t)
     letters, _ = P.stream(rows)
-    w = width or abs(skip)
-    path = set(P.letters_at(letters, start, skip, size))
-    lo = min(path)
-    top = lo - (lo % w) - 2 * w
+    marks = {}
+    for n, (start, skip, size) in enumerate(paths):
+        for i in P.letters_at(letters, start, skip,
+                              size):
+            marks[i] = n + 1
+    lo, hi = min(marks), max(marks)
+    top = lo - (lo % width) - 2 * width
     out = []
-    for r in range(top, max(path) + 3 * w, w):
+    for r in range(top, hi + 3 * width, width):
         if r < 0 or r >= len(letters):
             continue
-        line = [(letters[i], i in path)
-                for i in range(r, min(r + w, len(letters)))]
-        out.append(line)
+        out.append([
+            (letters[i], marks.get(i, 0))
+            for i in range(r, min(r + width,
+                                  len(letters)))
+        ])
+        if len(out) > 40:
+            break
     return out

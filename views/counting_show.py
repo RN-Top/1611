@@ -162,7 +162,7 @@ def grid_html(lines, t):
     out = [f'<table class="grid {cls}"{rtl}>']
     for line in lines:
         out.append("<tr>" + "".join(
-            f'<td class="{"on" if on else ""}">'
+            f'<td class="{("", "on", "on2")[on]}">'
             f"{escape(c)}</td>"
             for c, on in line) + "</tr>")
     return "".join(out) + "</table>"

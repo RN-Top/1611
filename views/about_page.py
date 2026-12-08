@@ -30,8 +30,11 @@ USE = [
      " to Nero), and a reading. At the bottom:"
      " verses that state a number and hold a"
      " word worth it, set beside chance."),
-    ("Counting", "Type a verse, chapter or whole"
-     " book. The app counts its words and"
+    ("Counting", "Type a verse, chapter, book,"
+     " or a group: Torah, Gospels, Prophets, Old"
+     " Testament, New Testament, or Whole Bible."
+     " You can also look for two words hidden"
+     " close together. The app counts its words and"
      " letters, tests the sevens, finds twin"
      " verses, mirrors (words and numbers that"
      " read the same both ways), alphabet poems,"

@@ -159,6 +159,20 @@ def test_counting():
     html = run_tab("views.counting_page", st)
     assert "22 of 22 Hebrew" in html
     st = fresh()
+    st.session_state.update(
+        count_text="Torah", count_skip=50,
+        count_w1="Messiah", count_w2="David",
+        count_word="shalom")
+    html = run_tab("views.counting_page", st)
+    assert "close pairs" in html
+    assert "Torah" in html
+    st = fresh()
+    st.session_state.update(
+        count_text="Whole Bible", count_skip=20)
+    html = run_tab("views.counting_page", st)
+    assert "Old Testament (Hebrew)" in html
+    assert "New Testament (Greek)" in html
+    st = fresh()
     st.session_state["count_text"] = "Nowhere 9"
     html = run_tab("views.counting_page", st)
     assert "not found" in html

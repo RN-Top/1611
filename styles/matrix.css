@@ -84,6 +84,10 @@ table.grid td.on {
   border-color: var(--ink);
   text-shadow: var(--glow);
 }
+table.grid td.on2 {
+  color: #000 !important;
+  background: var(--ink);
+}
 
 /* inputs and menus */
 .stTextInput input,

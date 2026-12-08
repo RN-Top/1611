@@ -294,6 +294,12 @@ table.grid td.on {
   font-weight: bold;
   border: 1px solid var(--red);
 }
+table.grid td.on2 {
+  color: var(--ink);
+  font-weight: bold;
+  background: rgba(161, 38, 27, 0.15);
+  border: 1px dashed var(--red);
+}
 
 /* ---------- Tables ---------- */
 
