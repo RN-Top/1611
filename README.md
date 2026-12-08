@@ -131,6 +131,7 @@ something.
 |---|---|---|
 | Your Reading | Name, word or verse → number → reading in the four senses | `views/reading_page.py` |
 | Any Name | Name to number, number to words and verses, or Two Names side by side with a reading | `views/name_page.py`, `views/pair_page.py` |
+| Bible Numbers | Every number the King James writes out, in all 66 books: where it is written, the names and words that count to it, a reading, and verses that count themselves | `views/numbers_page.py`, `bible/numbers.py` |
 | Counting | Any verse, chapter or book: word and letter counts, sevens, twin verses, mirrors (palindrome words, letters and numbers), alphabet poems, and hidden words by letter skips, each set beside what chance would give | `views/counting_page.py`, `bible/patterns.py` |
 | 666 | Revelation 13:18 and its Greek letters, readings from history, the Bible words of 666, why so many things reach it | `views/beast_page.py` |
 | Signs | Today's news by theme: key words counted through the King James, a verse for each word, Numbers of the Day, and readings for stories that reach your number | `views/signs_page.py`, `views/signs_count.py` |
@@ -159,7 +160,7 @@ something.
 ## Folders
 
 ```
-app.py           the page: title and seven tabs
+app.py           the page: title and eight tabs
 ciphers/         Hebrew, Greek and English letter values
 bible/           loading, counting and searching the Bible
 translit/        English → Hebrew spelling (from the Gematria Oracle)

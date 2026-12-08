@@ -20,6 +20,16 @@ USE = [
      " side, what they share, what they count"
      " to together, and a reading of the"
      " pair."),
+    ("Bible Numbers", "Every number the King"
+     " James writes out, in all 66 books (\"six"
+     " hundred threescore and six\", \"an hundred"
+     " and fifty and three\"). Pick a famous"
+     " number, any number, or a book. See every"
+     " verse that writes it, the Bible names and"
+     " words that count to it (the way 666 leads"
+     " to Nero), and a reading. At the bottom:"
+     " verses that state a number and hold a"
+     " word worth it, set beside chance."),
     ("Counting", "Type a verse, chapter or whole"
      " book. The app counts its words and"
      " letters, tests the sevens, finds twin"

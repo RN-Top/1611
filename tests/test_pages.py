@@ -161,6 +161,24 @@ def test_counting():
     assert "not found" in html
 
 
+def test_bible_numbers():
+    st = fresh()
+    html = run_tab("views.numbers_page", st)
+    assert "hit\">threescore<" in html
+    assert "Verses That Count Themselves" in html
+    assert "[download:Save as picture]" in html
+    st = fresh()
+    st.session_state["num_way"] = "By book"
+    st.session_state["num_book"] = "John"
+    html = run_tab("views.numbers_page", st)
+    assert "Names That Count to It" in html
+    st = fresh()
+    st.session_state["num_way"] = "All numbers"
+    st.session_state["num_all"] = 153
+    html = run_tab("views.numbers_page", st)
+    assert "hit\">fifty<" in html
+
+
 def test_other_tabs():
     for mod in ("views.beast_page",
                 "views.codes_page",
