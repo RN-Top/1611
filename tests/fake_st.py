@@ -29,6 +29,8 @@ def make(secrets=None, press=()):
     st.session_state = State()
     st.secrets = secrets or {}
     st.query_params = {}
+    st.context = types.SimpleNamespace(
+        timezone="America/New_York")
 
     def markdown(html, **_):
         st.shown.append(html)

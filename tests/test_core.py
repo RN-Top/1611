@@ -127,6 +127,15 @@ def test_saving():
         "1611 reading - Erin Rae.png")
 
 
+def test_signs_day():
+    from api.signs import split_by_day
+    stories = [{"date": "2026-12-08"},
+               {"date": "2026-12-07T23:00"},
+               {"date": "2026-12-01"}, {}]
+    now, late = split_by_day(stories, "2026-12-08")
+    assert len(now) == 1 and len(late) == 1
+
+
 def main():
     tests = [v for k, v in globals().items()
              if k.startswith("test_")]

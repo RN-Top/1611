@@ -158,6 +158,7 @@ def signs_doc(b, stories, watch, topic, days):
     for s in stories:
         lines = [s.get("summary", ""),
                  f"{s.get('source', '')},"
+                 f" {s.get('region', '')},"
                  f" {s.get('date', '')}",
                  s.get("url", "")]
         for c in s["counted"]:

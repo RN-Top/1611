@@ -99,8 +99,11 @@ def test_signs():
                            "David", "zzz"]}
     two = dict(story, url="https://x.org/b",
                key_words=["sea", "bread"])
-    SP.find_news = lambda *a, **k: [
-        dict(story), dict(two)]
+    day = SP.today().isoformat()
+    story["date"] = day
+    two["date"] = day
+    SP.find_news = lambda *a, **k: (
+        [dict(story), dict(two)], [])
     SP.run()
     html = "".join(st.shown)
     assert "Numbers of the Day" in html

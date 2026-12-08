@@ -1,5 +1,6 @@
-"""The Signs tab: today's news, read
-through the words of the King James Bible.
+"""The Signs tab: the whole world's news of
+today, read through the words of the King
+James Bible.
 
 1. Claude searches the news and lists each
    story's key words (never people).
@@ -13,7 +14,10 @@ through the words of the King James Bible.
    word.
 """
 
+from datetime import datetime
+from datetime import timezone
 from html import escape
+from zoneinfo import ZoneInfo
 
 import streamlit as st
 
@@ -79,6 +83,9 @@ def story_head(story):
     head = escape(story.get("headline", ""))
     url = escape(story.get("url", ""), quote=True)
     src = escape(story.get("source", ""))
+    reg = escape(str(story.get("region", "")))
+    if reg:
+        src = f"{src} · {reg}"
     date = escape(story.get("date", ""))
     show(
         f'<p><a href="{url}" target="_blank">'
@@ -180,29 +187,62 @@ def controls():
     return topic, int(watch)
 
 
-def search(b, topic, api_key):
+def today():
+    """Today's date where the reader is, from
+    the browser's clock on any phone, tablet
+    or computer; else world time (UTC)."""
+    zone = None
+    try:
+        zone = st.context.timezone
+    except Exception:
+        zone = None
+    try:
+        return datetime.now(ZoneInfo(zone)).date()
+    except Exception:
+        return datetime.now(timezone.utc).date()
+
+
+def search(b, topic, api_key, day):
+    """{'today': [...], 'late': [...]}"""
     model = secret("ANTHROPIC_MODEL",
                    client.DEFAULT_MODEL)
     with st.spinner(
-        f"Searching the news (up to"
-        f" {MAX_SEARCHES} searches, about a"
-        " minute)…"
+        f"Searching the whole world's news for"
+        f" today (up to {MAX_SEARCHES} searches,"
+        " about two minutes)…"
     ):
         try:
-            found = find_news(topic, api_key, model)
+            now, late = find_news(topic, api_key,
+                                  day, model)
         except client.ApiError as e:
             st.error(f"The search failed: {e}")
             return None
-    return [SC.count_story(b, s) for s in found]
+    return {
+        "today": [SC.count_story(b, s) for s in now],
+        "late": [SC.count_story(b, s) for s in late],
+    }
+
+
+def regions(stories):
+    """How far the search reached."""
+    seen = sorted({str(s.get("region", "")).strip()
+                   for s in stories} - {""})
+    if seen:
+        show(R.note(f"{len(stories)} stories from: "
+                    + ", ".join(seen)))
 
 
 def run():
     b = bible()
+    day = today()
+    show(R.seal(f"{day:%B} {day.day}",
+                f"{day:%A}, {day.year}"))
     show(R.note(
-        "Today's news, read through the words of"
-        " the King James Bible. People are never"
-        " named or counted. For reflection, not"
-        " prophecy."
+        "The whole world's news of this day,"
+        " read through the words of the King"
+        " James Bible. Only stories published"
+        " today. People are never named or"
+        " counted. For reflection, not prophecy."
     ))
     topic, watch = controls()
     api_key = secret("ANTHROPIC_API_KEY")
@@ -211,18 +251,29 @@ def run():
                     " in Streamlit Secrets."))
         return
     store = st.session_state.setdefault("signs", {})
-    key = topic.lower()
-    if st.button("Search the News", key="signs_go"):
-        found = search(b, topic, api_key)
+    key = f"{day.isoformat()}|{topic.lower()}"
+    if st.button("Search Today's News",
+                 key="signs_go"):
+        found = search(b, topic, api_key,
+                       day.isoformat())
         if found is not None:
             store[key] = found
-    stories = store.get(key)
-    if stories is None:
+    got = store.get(key)
+    if got is None:
         return
+    stories = got["today"]
+    if not stories and got["late"]:
+        show(R.note(
+            "No stories dated today were found yet"
+            " (it may still be early). These are"
+            " from yesterday."
+        ))
+        stories = got["late"]
     if not stories:
         show(R.note("No stories came back. Try again"
                     " or try another topic."))
         return
+    regions(stories)
 
     show(R.section("Numbers of the Day"))
     numbers_of_day(b, stories)

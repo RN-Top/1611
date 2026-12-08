@@ -40,7 +40,11 @@ USE = [
      " chance alone would give."),
     ("666", "Revelation 13:18, the Greek letters"
      " behind it, and what history made of it."),
-    ("Signs", "Pick a theme or topic. The app"
+    ("Signs", "Only today's news (by the date"
+     " on your phone or computer), searched"
+     " across every region of the world and"
+     " every kind of story. Pick a theme or"
+     " topic. The app"
      " counts each story's key words the King"
      " James way, shows the verse for each word,"
      " finds the Numbers of the Day, and marks"
